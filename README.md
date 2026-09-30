@@ -1,6 +1,6 @@
 # PlayGround 🧪
 
-My workspace for learning AI engineering and keeping up with the industry, built together with [Claude Code](https://claude.com/claude-code).
+My workspace for learning AI engineering and keeping up with the industry , built together with [Claude Code](https://claude.com/claude-code).
 
 ## Structure
 ```
