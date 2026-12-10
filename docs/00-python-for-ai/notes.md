@@ -2,13 +2,13 @@
 
 > **In one line:** Go from *reading* Python to *writing* the small, tidy programs that every AI app is built from.
 > **Prerequisites:** Basic Python syntax (variables, loops, if/else, lists, dicts).
-> **Time:** ~1–2 weeks, 5 lessons + 1 project.
+> **Time:** ~1–2 weeks: a bridge lesson (0), 5 lessons and 1 project.
 
 ## Phase map
 
 ```mermaid
 flowchart LR
-    L1[1 · Writing Python<br/>functions, classes,<br/>modules, type hints] --> L2[2 · Git & GitHub]
+    L0[0 · Foundations<br/>read a function<br/>line by line] --> L1[1 · Writing Python<br/>functions, classes,<br/>modules, type hints] --> L2[2 · Git & GitHub]
     L2 --> L3[3 · venv, pip,<br/>.env & secrets]
     L3 --> L4[4 · HTTP, JSON,<br/>calling APIs]
     L4 --> L5[5 · async basics]
@@ -17,7 +17,8 @@ flowchart LR
 
 | # | Lesson | Practice | Status |
 |---|---|---|---|
-| 1 | Writing Python: functions, classes, modules, type hints | `practice/01-writing-python.ipynb` | in progress |
+| 0 | Python foundations (bridge): read a function line by line | `practice/00-python-foundations.ipynb` | in progress |
+| 1 | Writing Python: functions, classes, modules, type hints | `practice/01-writing-python.ipynb` | after lesson 0 |
 | 2 | Git & GitHub workflow | — | upcoming |
 | 3 | Virtual envs, `pip`, `.env` and secrets | — | upcoming |
 | 4 | HTTP, JSON and calling APIs with `httpx` | — | upcoming |
@@ -37,6 +38,76 @@ and modules, the "AI" part becomes the easy bit.
 
 In interviews this shows up as "take-home: build a small tool that calls an API". Clean,
 typed, modular Python is what separates a pass from a strong pass.
+
+---
+
+## Lesson 0: Python foundations (bridge lesson)
+
+Lesson 1 assumes you can read a small typed function fluently. This lesson builds that up from the
+basics, using one real function as the target:
+
+```python
+def truncate(text: str, max_chars: int = 100) -> str:
+    """Shorten text to max_chars, adding '...' if it was cut."""
+    if len(text) <= max_chars:
+        return text
+    return text[: max_chars - 3] + "..."
+```
+
+### 0.1 The pieces, in the order the notebook teaches them
+
+| Part | Concept | In `truncate` |
+|---|---|---|
+| 1 | Values, types (`str`, `int`, `bool`), variables, `len()` | `text`, `100`, `len(text)` |
+| 2 | Comparisons give `True`/`False` | `len(text) <= max_chars` |
+| 3 | `if` and indentation blocks | `if ...:` + the indented `return` |
+| 4 | Indexing, slicing (`text[:n]` = first n chars), `+` joins strings | `text[: max_chars - 3] + "..."` |
+| 5 | `def`, parameters vs arguments, `return` vs `print`, early return, defaults | the whole shape |
+| 6 | Type hints (labels, not rules) and docstrings | `: str`, `-> str`, `"""..."""` |
+| 7 | Line-by-line reading, tracing, edge cases | all of it |
+
+### 0.2 The logic as a flowchart
+
+```mermaid
+flowchart TD
+    A["truncate(text, max_chars)"] --> B{"len(text) <= max_chars?"}
+    B -- yes --> C["return text<br/>(unchanged, function ends)"]
+    B -- no --> D["keep first max_chars − 3 chars"]
+    D --> E["add '...' (3 chars)"]
+    E --> F["return result<br/>(exactly max_chars long)"]
+```
+
+### 0.3 The substitution method
+To read any confusing line, do what Python does: replace each name with its value and work
+**inside-out**, one step at a time, until a single value is left.
+
+```
+text[: max_chars - 3] + "..."      # text = "Hello, world!", max_chars = 8
+text[: 8 - 3] + "..."
+text[:5] + "..."
+"Hello" + "..."
+"Hello..."
+```
+
+### 0.4 Key terms
+
+| Term | Meaning |
+|---|---|
+| Variable | A name tag stuck on a value with `=` |
+| Type | What kind of value it is (`str`, `int`, `float`, `bool`); decides what operators do |
+| Index | A position in a sequence, starting at 0; negative counts from the end |
+| Slice | `seq[start:stop]`, from `start` up to (not including) `stop`; safe past the end |
+| Parameter / argument | Name in the `def` line / actual value passed in the call |
+| Early return | A `return` inside an `if` that exits the function, removing the need for `else` |
+| Default argument | `name=value` in the `def` line, used when the caller leaves that argument out |
+| `...` vs `"..."` | Bare `...` is a do-nothing placeholder; `"..."` is a 3-character string |
+
+### 0.5 Common pitfalls
+- `=` (assign) vs `==` (compare).
+- Off-by-one: `<` vs `<=`, and forgetting that slices stop *before* `stop`.
+- `print` inside a function instead of `return`: the caller gets `None`.
+- Hidden edge cases: `truncate(text, 2)` makes `max_chars - 3` negative, and `text[:-1]` returns
+  almost the whole string. Always try tiny and weird inputs.
 
 ---
 
