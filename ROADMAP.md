@@ -19,7 +19,12 @@ flowchart LR
 ```
 
 ## Phase 0 — Python for AI engineering
-- [ ] Writing (not just reading) Python: functions, classes, modules, type hints
+- [ ] Python foundations (bridge): read a typed function line by line
+- [ ] Functions in depth: parameters, return, scope, functions as values, `*args` / `**kwargs`
+- [ ] OOP from zero: classes, objects, `__init__`, `self`, methods
+- [ ] OOP in depth: dunder methods, `@property`, `@classmethod`, dataclasses
+- [ ] OOP: inheritance, polymorphism, composition
+- [ ] Capstone: errors, modules and type hints, all together
 - [ ] Git & GitHub workflow
 - [ ] Virtual envs, `pip`, `.env` files and secrets
 - [ ] HTTP, JSON and calling APIs with `requests` / `httpx`

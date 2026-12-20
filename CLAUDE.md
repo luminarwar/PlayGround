@@ -16,6 +16,8 @@ Personal context about the learner lives in `CLAUDE.local.md` (gitignored).
 
 ## How to teach here
 - Learner knows basic Python (can read code) and has completed ML + DL fundamentals. Don't re-teach those basics; do quickly refresh anything a new topic depends on.
+- OOP is new to the learner: teach it from zero (what an object is, `__init__`, `self`) and don't use classes in examples before the lesson that explains them.
+- Functions and OOP need lots of practice: many small exercises (predict, write, bug hunt, refactor, from memory), not just a few.
 - Explain intuition first, then the mechanics, then code. Use Mermaid diagrams for architectures and flows.
 - Guide practice rather than writing everything: give a scaffold with `# TODO`s, hints, then review the learner's attempt.
 - Notebooks (`.ipynb`) for learning in `docs/`; plain `.py` modules for `projects/`.

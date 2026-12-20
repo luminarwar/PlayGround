@@ -1,7 +1,7 @@
 # Mini project: `hn-digest` — a CLI that pulls AI stories from Hacker News
 
-> Build this **after lessons 1–5**. Each lesson adds one piece, so you can start the skeleton
-> after lesson 1 and grow it. Final code lives in `projects/hn-digest/`.
+> Build this **after lessons 1–9**. Each lesson adds one piece, so you can start the skeleton
+> after lesson 5 (the capstone) and grow it. Final code lives in `projects/hn-digest/`.
 
 ## Goal
 A command-line tool that searches Hacker News for a keyword (e.g. `"LLM"`, `"agents"`),
@@ -31,10 +31,10 @@ flowchart LR
 - [ ] **Error handling** — network failure or bad response prints a clear message and exits with a non-zero code (no raw traceback for expected failures)
 - [ ] Handles stories with **no URL** (Ask HN posts) — link to the HN thread instead
 - [ ] **`requirements.txt`** pinned, and a short `README.md` with usage
-- [ ] Committed to Git with meaningful commit messages (lesson 2)
+- [ ] Committed to Git with meaningful commit messages (lesson 6)
 
 ## Stretch goals
-- [ ] **async** — accept several queries (`"LLM" "RAG" "agents"`) and fetch them concurrently with `httpx.AsyncClient` + `asyncio.gather` (lesson 5). Time it vs. sequential.
+- [ ] **async** — accept several queries (`"LLM" "RAG" "agents"`) and fetch them concurrently with `httpx.AsyncClient` + `asyncio.gather` (lesson 9). Time it vs. sequential.
 - [ ] `--since 2d` option using the API's `numericFilters=created_at_i>…`
 - [ ] Retry with backoff when a request fails
 - [ ] A `--summarize` flag stub — we'll wire it to Claude in Phase 2

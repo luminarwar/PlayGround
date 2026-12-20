@@ -2,29 +2,38 @@
 
 > **In one line:** Go from *reading* Python to *writing* the small, tidy programs that every AI app is built from.
 > **Prerequisites:** Basic Python syntax (variables, loops, if/else, lists, dicts).
-> **Time:** ~1–2 weeks: a bridge lesson (0), 5 lessons and 1 project.
+> **Time:** ~3–4 weeks: a bridge lesson (0), 9 lessons and 1 project. Functions and OOP get the most time and the most practice.
 
 ## Phase map
 
 ```mermaid
 flowchart LR
-    L0[0 · Foundations<br/>read a function<br/>line by line] --> L1[1 · Writing Python<br/>functions, classes,<br/>modules, type hints] --> L2[2 · Git & GitHub]
-    L2 --> L3[3 · venv, pip,<br/>.env & secrets]
-    L3 --> L4[4 · HTTP, JSON,<br/>calling APIs]
-    L4 --> L5[5 · async basics]
-    L5 --> P[Project:<br/>CLI tool that calls<br/>a public API]
+    L0[0 · Foundations<br/>read a function<br/>line by line] --> L1[1 · Functions<br/>in depth]
+    L1 --> L2[2 · OOP 1<br/>classes & objects<br/>from zero]
+    L2 --> L3[3 · OOP 2<br/>dunders, property,<br/>dataclasses]
+    L3 --> L4[4 · OOP 3<br/>inheritance &<br/>composition]
+    L4 --> L5[5 · Capstone<br/>errors, modules,<br/>chat_utils]
+    L5 --> L6[6 · Git & GitHub]
+    L6 --> L7[7 · venv, pip,<br/>.env & secrets]
+    L7 --> L8[8 · HTTP, JSON,<br/>calling APIs]
+    L8 --> L9[9 · async basics]
+    L9 --> P[Project:<br/>CLI tool that calls<br/>a public API]
 ```
 
 | # | Lesson | Practice | Status |
 |---|---|---|---|
 | 0 | Python foundations (bridge): read a function line by line | `practice/00-python-foundations.ipynb` | in progress |
-| 1 | Writing Python: functions, classes, modules, type hints | `practice/01-writing-python.ipynb` | after lesson 0 |
-| 2 | Git & GitHub workflow | — | upcoming |
-| 3 | Virtual envs, `pip`, `.env` and secrets | — | upcoming |
-| 4 | HTTP, JSON and calling APIs with `httpx` | — | upcoming |
-| 5 | `async` basics | — | upcoming |
+| 1 | Functions in depth | `practice/01-functions.ipynb` | to build |
+| 2 | OOP 1: classes and objects from zero | `practice/02-oop-classes-objects.ipynb` | to build |
+| 3 | OOP 2: making classes feel like Python | `practice/03-oop-in-depth.ipynb` | to build |
+| 4 | OOP 3: inheritance and composition | `practice/04-oop-inheritance-composition.ipynb` | to build |
+| 5 | Capstone: functions, classes, errors, modules, type hints | `practice/05-writing-python.ipynb` | ready |
+| 6 | Git & GitHub workflow | — | upcoming |
+| 7 | Virtual envs, `pip`, `.env` and secrets | — | upcoming |
+| 8 | HTTP, JSON and calling APIs with `httpx` | — | upcoming |
+| 9 | `async` basics | — | upcoming |
 
-Sections for lessons 2–5 get added here as we reach them.
+Sections for lessons 6–9 get added here as we reach them.
 
 ---
 
@@ -43,8 +52,8 @@ typed, modular Python is what separates a pass from a strong pass.
 
 ## Lesson 0: Python foundations (bridge lesson)
 
-Lesson 1 assumes you can read a small typed function fluently. This lesson builds that up from the
-basics, using one real function as the target:
+Everything after this assumes you can read a small typed function fluently. This lesson builds that
+up from the basics, using one real function as the target:
 
 ```python
 def truncate(text: str, max_chars: int = 100) -> str:
@@ -111,9 +120,137 @@ text[:5] + "..."
 
 ---
 
-## Lesson 1 — Writing Python: functions, classes, modules, type hints
+## How practice works in lessons 1–4
 
-### 1.1 Intuition
+Functions and OOP are learned by doing many small reps, so these lessons are exercise-heavy
+(20–30 exercises each). OOP is taught **from zero**: no class is used in an example before the
+lesson that explains it.
+
+| Mark | Exercise type | What you do |
+|---|---|---|
+| 🔮 | Predict | Guess the output in a comment, then run |
+| ✏️ | Write | Fill in a `# TODO`; a ✅ check cell tells you if it's right |
+| 🐛 | Bug hunt | Find and fix one small mistake |
+| 🔁 | Refactor | Rewrite working but messy code (e.g. loose dicts → a class) |
+| 🧠 | From memory | Rewrite something without scrolling up |
+| ⭐ | Challenge | Optional and harder |
+
+Each notebook goes **warm-up → core → challenge → extra reps**, and ends with a mini-build and
+self-check questions. Examples start with everyday things (counters, bank accounts, to-do lists)
+and move to AI-shaped data (chat messages, token budgets, fake model providers).
+
+---
+
+## Lesson 1: Functions in depth (plan)
+
+Goal: write functions without thinking about the syntax, and know how to split a task into them.
+~30 exercises.
+
+| Part | Topic | Example exercises |
+|---|---|---|
+| 1 | Why functions: stop repeating yourself | 🔁 turn 3 copy-pasted blocks into one function |
+| 2 | Parameters: positional, keyword, defaults, the order rules | 🔮 which calls work and which raise errors |
+| 3 | `return`: one value, several values (tuples + unpacking), `None`, early return | ✏️ `min_max(numbers)` returns both at once |
+| 4 | Scope: local vs global, why functions shouldn't change globals | 🔮 "what does `x` print now?" |
+| 5 | Functions + loops + collections: count, filter, transform, find | ✏️ `count_by_role(messages)`, `longest_message(messages)` |
+| 6 | Small functions calling small functions; pure functions vs side effects | 🔁 split one 30-line function into four |
+| 7 | Functions are values: pass a function in, `sorted(key=...)`, `lambda` | ✏️ sort messages by length, then by role |
+| 8 | `*args` and `**kwargs`, enough to read SDK calls like `create(**params)` | 🔮 what's inside `args` and `kwargs` |
+| 9 | Mutation traps: changing a list that was passed in, the mutable default bug | 🐛 a function that quietly edits the caller's list |
+| 10 | Testing your own functions with `assert` | ✏️ write your own check cell for an earlier exercise |
+
+**Mini-build — `textkit`:** a handful of text helpers (`clean`, `word_count`, `top_words`,
+`estimate_tokens`, `chunk_text`). `chunk_text` returns in Phase 3: RAG starts by splitting
+documents into chunks.
+
+## Lesson 2: OOP 1 — classes and objects from zero (plan)
+
+Goal: understand what an object is, write a class with `__init__`, attributes and methods, and
+read `self` without confusion. ~25 exercises.
+
+```mermaid
+flowchart LR
+    C["class BankAccount<br/>(the blueprint)"] -->|"BankAccount('Asha', 500)"| O1["object 1<br/>owner='Asha'<br/>balance=500"]
+    C -->|"BankAccount('Ravi', 0)"| O2["object 2<br/>owner='Ravi'<br/>balance=0"]
+```
+
+| Part | Topic | Example exercises |
+|---|---|---|
+| 1 | The problem: three accounts as loose dicts + functions gets messy | 🔁 spot what keeps going wrong in the dict version |
+| 2 | You already use objects: `"hi".upper()`, `nums.append(4)`, `type()`, `dir()` | 🔮 which of these are methods? |
+| 3 | Class = blueprint, object (instance) = the thing made from it | ✏️ make two objects, check `isinstance` |
+| 4 | `__init__` and attributes: each object's starting data | ✏️ `Rectangle(width, height)` |
+| 5 | `self` demystified: `acc.deposit(100)` is `BankAccount.deposit(acc, 100)` | 🔮 trace `self` through a method call |
+| 6 | Methods that read state, change state or return new values | ✏️ `deposit`, `withdraw` (refuse overdrafts), `area`, `perimeter` |
+| 7 | Every object has its own state; class attributes vs instance attributes | 🐛 the shared-list class attribute bug |
+| 8 | Printing objects nicely: `__str__` and `__repr__` | ✏️ make `print(acc)` readable |
+| 9 | Objects in lists, objects that hold lists | ✏️ `TodoList` of `Task` objects |
+
+Exercise ladder: `Counter` → `Rectangle` → `BankAccount` → `Student` (grades, average) →
+`TodoList` → `ChatMessage` → `TokenBudget`.
+
+**Mini-build — `Deck` of flashcards:** `Flashcard` and `Deck` classes; add cards, run a quiz,
+track your score.
+
+## Lesson 3: OOP 2 — making classes feel like Python (plan)
+
+Goal: make your objects work with `len()`, `==`, sorting and `for`, protect their data, and use
+`@dataclass` once you know what it writes for you. ~20 exercises.
+
+| Part | Topic | Example exercises |
+|---|---|---|
+| 1 | Dunder methods: `__len__`, `__eq__`, `__lt__`, `__contains__`, `__getitem__`, `__iter__` | ✏️ `len(playlist)`, `song in playlist`, `sorted(songs)` |
+| 2 | Encapsulation: `_name` convention, validating in `__init__` | 🐛 an object that lets itself get into a broken state |
+| 3 | `@property`: computed and read-only attributes | ✏️ `Rectangle.area` without brackets |
+| 4 | `@classmethod` alternative constructors (`from_dict`) and `@staticmethod` | ✏️ `Story.from_hit(dict)`, used again in the Phase 0 project |
+| 5 | `@dataclass`: write `__init__`/`__repr__`/`__eq__` by hand first, then let Python do it | 🔁 shrink a 25-line class to 6 lines |
+| 6 | `field(default_factory=list)`, `frozen=True`, `__post_init__` validation | 🐛 dataclass with a shared default list |
+| 7 | Choosing: dict vs dataclass vs regular class | 🔮 pick one for five scenarios, with a reason |
+
+## Lesson 4: OOP 3 — inheritance and composition (plan)
+
+Goal: reuse code with inheritance, swap parts with polymorphism, and read the class-based code in
+real AI libraries. ~20 exercises.
+
+```mermaid
+classDiagram
+    class FakeModel {
+        +name: str
+        +generate(prompt) str
+    }
+    class EchoModel
+    class ShoutModel
+    class ChatBot {
+        +model: FakeModel
+        +history: list
+        +ask(text) str
+    }
+    FakeModel <|-- EchoModel : is-a
+    FakeModel <|-- ShoutModel : is-a
+    ChatBot o-- FakeModel : has-a
+```
+
+| Part | Topic | Example exercises |
+|---|---|---|
+| 1 | Inheritance ("is-a"): base class and subclass | ✏️ `SavingsAccount(BankAccount)` that adds interest |
+| 2 | Overriding methods and `super().__init__()` | 🐛 subclass that forgot `super().__init__()` |
+| 3 | Polymorphism: same method name, different classes | ✏️ `EchoModel`, `ShoutModel`; one loop calls `.generate()` on each |
+| 4 | Abstract base classes (light): forcing subclasses to implement a method | 🔮 what happens when you instantiate the base |
+| 5 | Custom exceptions are classes: `class RateLimitError(Exception)` | ✏️ raise and catch your own error |
+| 6 | Composition ("has-a"), and why it is often the better choice | 🔁 swap a `ChatBot`'s model without touching `ChatBot` |
+| 7 | Reading real library code | 🔮 explain each line of `client.messages.create(...)`, `class Net(nn.Module)` with `super().__init__()` and `forward`, `class Invoice(BaseModel)` |
+
+**Mini-build — multi-provider chatbot:** a `ChatBot` that works with any fake model. This becomes
+real in Phase 2, when one of the "models" calls Claude.
+
+---
+
+## Lesson 5 — Capstone: functions, classes, errors, modules, type hints
+
+> Lessons 1–4 teach functions and OOP in depth. This lesson pulls them together with errors and
+> modules, using the chat-message format. Sections 5.3 and 5.5 are quick recaps by now.
+
+### 5.1 Intuition
 
 Think of a kitchen:
 
@@ -127,7 +264,7 @@ Think of a kitchen:
 Reading code means following someone else's recipe. Writing code means *deciding where to
 cut the recipe into steps*. That decision is the actual skill.
 
-### 1.2 The shape of AI data
+### 5.2 The shape of AI data
 
 Almost every LLM API (Claude, OpenAI, Gemini) talks in the same shape: a **list of message dicts**.
 
@@ -142,7 +279,7 @@ messages = [
 So the exercises in this lesson all work on this shape. By Phase 2, sending it to a real model
 will be one extra line.
 
-### 1.3 Functions — one job, clear inputs, clear output
+### 5.3 Functions — one job, clear inputs, clear output
 
 ```python
 def truncate(text: str, max_chars: int = 100) -> str:
@@ -159,7 +296,7 @@ Rules of thumb:
 - **Docstring** — one line saying *what*, not *how*.
 - **Never use a mutable default** like `def f(items=[])` — the same list is shared across calls. Use `None` and create it inside.
 
-### 1.4 Type hints — labels, not rules
+### 5.4 Type hints — labels, not rules
 
 ```python
 def count_words(text: str) -> int: ...
@@ -174,7 +311,7 @@ def load_settings(path: str) -> dict[str, str]: ...
 - AI libraries (Anthropic SDK, Pydantic, FastAPI) lean *heavily* on type hints — FastAPI and
   Pydantic actually use them to validate data. Getting fluent now pays off in Phases 2 and 7.
 
-### 1.5 Classes — data + behaviour together
+### 5.5 Classes — data + behaviour together
 
 Use a class when some **data** and the **functions that act on it** belong together.
 
@@ -219,7 +356,7 @@ in dataclasses is the safe way to give each object its own empty list.
 **Dunder methods** (`__len__`, `__repr__`, `__iter__`) let your objects work with built-ins:
 `len(conversation)`, `print(conversation)`, `for msg in conversation`.
 
-### 1.6 Errors — fail loudly and early
+### 5.6 Errors — fail loudly and early
 
 ```python
 VALID_ROLES = {"user", "assistant"}
@@ -235,7 +372,7 @@ def make_message(role: str, content: str) -> dict:
   fallback, show a friendly message. Never a bare `except:` that silently swallows everything.
 - This matters a lot with APIs: networks fail, rate limits hit, JSON comes back malformed.
 
-### 1.7 Modules — splitting code into files
+### 5.7 Modules — splitting code into files
 
 ```mermaid
 flowchart TD
@@ -257,7 +394,7 @@ if __name__ == "__main__":
 - `if __name__ == "__main__":` is where quick manual tests / CLI entry points go.
 - A folder with an `__init__.py` is a **package** — that's how `projects/` code will be organised.
 
-### 1.8 Key terms
+### 5.8 Key terms
 
 | Term | Meaning |
 |---|---|
@@ -269,7 +406,7 @@ if __name__ == "__main__":
 | `__name__ == "__main__"` | True only when a file is run directly, not imported |
 | Mutable default | A list/dict used as a default argument — shared across calls; a classic bug |
 
-### 1.9 Common pitfalls
+### 5.9 Common pitfalls
 - Functions that `print` instead of `return`.
 - `def f(x=[])` — mutable default argument.
 - One giant 200-line function. If you scroll to read it, split it.
@@ -277,7 +414,7 @@ if __name__ == "__main__":
 - Circular imports (`a.py` imports `b.py` which imports `a.py`) — usually means the shared
   piece belongs in a third module.
 
-### 1.10 Further resources
+### 5.10 Further resources
 - [Python docs — dataclasses](https://docs.python.org/3/library/dataclasses.html)
 - [Python docs — typing](https://docs.python.org/3/library/typing.html) (skim; you need ~10% of it)
 - [Real Python — Python type checking guide](https://realpython.com/python-type-checking/)
