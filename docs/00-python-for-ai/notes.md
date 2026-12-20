@@ -23,7 +23,7 @@ flowchart LR
 | # | Lesson | Practice | Status |
 |---|---|---|---|
 | 0 | Python foundations (bridge): read a function line by line | `practice/00-python-foundations.ipynb` | in progress |
-| 1 | Functions in depth | `practice/01-functions.ipynb` | to build |
+| 1 | Functions in depth | `practice/01-functions.ipynb` | ready |
 | 2 | OOP 1: classes and objects from zero | `practice/02-oop-classes-objects.ipynb` | to build |
 | 3 | OOP 2: making classes feel like Python | `practice/03-oop-in-depth.ipynb` | to build |
 | 4 | OOP 3: inheritance and composition | `practice/04-oop-inheritance-composition.ipynb` | to build |
@@ -141,10 +141,10 @@ and move to AI-shaped data (chat messages, token budgets, fake model providers).
 
 ---
 
-## Lesson 1: Functions in depth (plan)
+## Lesson 1: Functions in depth
 
 Goal: write functions without thinking about the syntax, and know how to split a task into them.
-~30 exercises.
+45 exercises: 10 parts, a mini-build and 8 extra reps.
 
 | Part | Topic | Example exercises |
 |---|---|---|
@@ -162,6 +162,28 @@ Goal: write functions without thinking about the syntax, and know how to split a
 **Mini-build — `textkit`:** a handful of text helpers (`clean`, `word_count`, `top_words`,
 `estimate_tokens`, `chunk_text`). `chunk_text` returns in Phase 3: RAG starts by splitting
 documents into chunks.
+
+### 1.1 Key terms
+
+| Term | Meaning |
+|---|---|
+| Positional / keyword argument | Filled by position (`f("RAG")`) / by name (`f(topic="RAG")`) |
+| Tuple | An unchangeable sequence like `(7, 12)`; how `return a, b` hands back two values |
+| Unpacking | `low, high = min_max(nums)`: one name per item of the tuple |
+| Scope | Where a name can be seen; names made inside a function are local to that call |
+| Pure function | Output depends only on inputs; changes nothing outside itself |
+| Side effect | Printing, writing files, changing a passed-in list, calling an API |
+| `lambda` | A one-line function with no name: `lambda m: len(m["content"])` |
+| `key=` | A function `sorted`/`max`/`min` call on each item to decide the order |
+| `*args` / `**kwargs` | In a `def`: collect extra positional args (tuple) / keyword args (dict). In a call: unpack |
+
+### 1.2 Common pitfalls
+- Forgetting `return`: the caller gets `None`. An `if` with a `return` but no fallback also returns `None`.
+- A default parameter before a non-default one: `SyntaxError`.
+- Expecting `x = ...` inside a function to change an outside `x`. It makes a new local instead.
+- `sorted(items, key=len())`: pass the function (`len`), don't call it.
+- Changing a list that was passed in (`.append`, `.insert`) when you meant to return a new one.
+- `def f(items=[])`: one list shared across every call. Default to `None`.
 
 ## Lesson 2: OOP 1 — classes and objects from zero (plan)
 
