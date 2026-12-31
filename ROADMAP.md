@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 ## Phase 0 — Python for AI engineering
-- [ ] Python foundations (bridge): read a typed function line by line
+- [x] Python foundations (bridge): read a typed function line by line
 - [ ] Functions in depth: parameters, return, scope, functions as values, `*args` / `**kwargs`
 - [ ] OOP from zero: classes, objects, `__init__`, `self`, methods
 - [ ] OOP in depth: dunder methods, `@property`, `@classmethod`, dataclasses
