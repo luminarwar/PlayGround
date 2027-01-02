@@ -82,5 +82,13 @@ flowchart LR
 - [ ] System design for AI apps
 - [ ] Mock interviews (ML fundamentals + LLM engineering)
 
+## Side track — SQL (for days off Python)
+Short sessions alongside the phases above, in `docs/sql/`.
+- [ ] Basics: `SELECT`, `WHERE`, `ORDER BY`, `LIMIT`, `COUNT` / `SUM` / `AVG`, `GROUP BY`
+- [ ] Joining tables: keys, `JOIN`, `LEFT JOIN`
+- [ ] Creating and changing data: `CREATE`, `INSERT`, `UPDATE`, `DELETE`, `NULL`
+- [ ] Interview level: `HAVING`, subqueries, `WITH`, window functions
+- **Project:** answer real questions from a public dataset using only SQL
+
 ## Ongoing
 - `/newsbooth` — stay current
